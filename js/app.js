@@ -1,7 +1,13 @@
-// Projeto Supabase "Income". A publishable key é pública por desenho:
-// o RLS só deixa ler ao utilizador autenticado; anon não tem acesso.
-const SUPABASE_URL = 'https://ofjletuwsemgxhlpwhmn.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_EEOi4mSkkpd-NcilTL1FMA_G6-JlS2l';
+// Projeto Supabase "Baseline". A publishable key é pública por desenho:
+// o RLS só deixa ler ao dono; anon não tem acesso.
+// Mesma origem que a PWA baseline (justanotherdud.github.io) e a storageKey por omissão do
+// supabase-js (sb-<ref>-auth-token): a sessão da PWA vale aqui, sem novo login.
+const SUPABASE_URL = 'https://yvsjchzvoikqlpbqsphs.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_KyVdGk01DDLgQ9aGsBhHdQ_UdKEn8Wh';
+
+// Sessão antiga do projeto Income (já fechado): apaga só esta chave, uma vez. Outras chaves da
+// origem pertencem a outras apps.
+try { localStorage.removeItem('sb-ofjletuwsemgxhlpwhmn-auth-token'); } catch (e) { /* sem localStorage */ }
 
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true }
